@@ -1,0 +1,29 @@
+{
+  "title": "Sharpened Bellman Barriers, Asymptotic Equivalence, and Certified Stochastic Survival under Increasing Returns (AegisEcon Research Series, Paper 1/4)",
+  "description": "Zero-trust public audit layer (libm-free Rust TCB, pure-stdlib 50-digit Decimal auditor, Lean 4.36.0 MVS formalization, frozen Cases 1-6 certificates, and bilingual ES/EN manuscripts) for Paper 1 of the AegisEcon Research Series.",
+  "creators": [
+    {
+      "name": "Segura, Marcelo",
+      "affiliation": "AegisEcon Research"
+    }
+  ],
+  "license": "MIT",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "keywords": [
+    "Bellman barriers",
+    "Skiba points",
+    "Poverty traps",
+    "CEGIS-LP",
+    "Doob optional stopping",
+    "Lean 4",
+    "Interval arithmetic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/lordtiva/aegisecon-paper1-mvs",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

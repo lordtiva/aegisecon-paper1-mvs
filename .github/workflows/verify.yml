@@ -1,0 +1,33 @@
+name: Verify Paper 1 (Zero-Trust Audit & Lean 4)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Python test & paper dependencies
+        run: python -m pip install --upgrade pip pytest numpy matplotlib typst
+      - name: Build and verify libm-free Rust TCB
+        run: |
+          cd rust_verifier
+          cargo test --quiet
+          python build.py
+      - name: Audit frozen certificates & mutation tests
+        run: |
+          python auditor/audit_standalone.py certificates/cegis_certificates.json.xz --case 1
+          python auditor/audit_standalone.py certificates/cegis_certificates.json.xz --pure-python --case 1 --quick
+          pytest -v tests/test_audit_mutations.py
+      - name: Generate bilingual figures & compile Typst PDFs
+        run: |
+          python paper/generate_figures.py --lang all
+          python -c "import typst; typst.compile('paper/main_es.typ', output='paper/main_es.pdf'); typst.compile('paper/main_en.typ', output='paper/main_en.pdf')"

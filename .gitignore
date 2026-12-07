@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.dll
+*.so
+*.dylib
+rust_verifier/target/
+lean/.lake/
+.DS_Store
+Thumbs.db
